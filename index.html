@@ -991,18 +991,16 @@ function showFatal(message, file, line) {
  * 換新公告時「一定要改 id」，否則之前按過「知道了」的人不會再看到。
  */
 const ANNOUNCEMENT = {
-  id: "2026-10-26",
-  title: "教練小幫手 App 上架了，網頁版之後不再更新",
+  id: "2026-12-02",
+  title: "Android 版開發中，想搶先測試請登記",
   // 一段連續的文字（`.notice-text` 沒有 pre-wrap，換行會被吃掉）。
-  // 先講 App 在哪，再講網頁版會怎樣，最後講資料怎麼搬，順序就是教練會問的順序。
-  body: "教練小幫手已經在 App Store 上架了。網頁版之後不再新增功能，只會在壞掉的時候修；" +
-        "目前這個網址還是可以照常使用，你的資料也不會消失。" +
-        "想換成 App 的話，先到設定「匯出檔案」做一份備份，" +
-        "再到 App 的「設定 → 匯入資料」選那份檔案就能搬過去。" +
-        "新功能之後都只會出現在 App。",
+  body: "教練小幫手 iPhone App 已經在 App Store 上架，Android 版正在開發。" +
+        "想當第一批測試的教練，請填內測登記，上線時會優先通知你。" +
+        "網頁版目前照常可以使用，你的資料也不會消失；" +
+        "之後想換成 App，先到設定「匯出檔案」做備份，再到 App 的「設定 → 匯入資料」選那份檔案就能搬過去。",
   // 有填 url 就會多一顆按鈕（首頁公告與設定頁都有）
-  url: "https://apps.apple.com/tw/app/%E6%95%99%E7%B7%B4%E5%B0%8F%E5%B9%AB%E6%89%8B-%E8%AA%B2%E8%A1%A8%E6%94%B6%E8%B2%BB%E7%AE%A1%E7%90%86/id6819143215",
-  urlLabel: "前往 App Store",
+  url: "https://docs.google.com/forms/d/e/1FAIpQLSdPuVi5Nx2VF0gdhe2Zgcl3e1ZC2aT4Gl8iuk74Nm_Xf9oCjA/viewform",
+  urlLabel: "填 Android 內測登記",
 };
 
 const NOTICE_KEY = "coach-mate-web-notice-dismissed";
@@ -1011,7 +1009,7 @@ const NOTICE_KEY = "coach-mate-web-notice-dismissed";
  * 版本標記。顯示在設定頁最下面，教練唸得出來就知道他手上是哪一版，
  * 不用再猜是不是拿到舊的快取。每次改版就把這個字串往上加。
  */
-const BUILD = "2026-10-26 · v118";
+const BUILD = "2026-12-02 · v120";
 
 /** 開發者署名，顯示在設定頁的「關於」 */
 const DEVELOPER = "杯子蛋糕好好吃";
@@ -1714,6 +1712,8 @@ function newStudent(over = {}) {
     totalPurchased: 0, remaining: 0, notes: "",
     color: STUDENT_COLORS[S.students.length % STUDENT_COLORS.length],
     expiry: "", custom: {}, renewalCount: 0, mayNotRenew: false,
+    // 代課（別人的學生）：課照算、錢照收，但他的購買不算自己的業績（isSalesCounted）
+    substitute: false,
     acquisition: "selfDeveloped", status: "active",
     // 這位學生算公司的還是自己接的。空字串＝跟著設定頁的全域身分走。
     // 絕大多數教練只有一種身分，不該被逼著幫每位學生選一次。
@@ -2626,6 +2626,8 @@ function salaryFor(ym, opts = {}) {
     for (const st of S.students) {
       // 自己接的那半不進業績獎金（公司不會抽自己接的案子）
       if (isSelfEmployedStudent(st)) continue;
+      // 代課的學生是別人的，他買的課不是自己的業績（2026-10-27 回報）
+      if (!isSalesCounted(st)) continue;
       for (const r of st.renewals) {
         if (!(r.date || "").startsWith(ym)) continue;
         const isCompany = rule.separateCompanyLeadRate && st.acquisition === "companyLead";
@@ -2802,7 +2804,18 @@ function inPeriod(date, from, to) {
 
 /** 所有續約紀錄（含首購），帶上是誰買的 */
 function allRenewals() {
-  return S.students.flatMap((s) => s.renewals.map((r) => ({ ...r, studentId: s.id })));
+  return S.students.filter(isSalesCounted)
+    .flatMap((s) => s.renewals.map((r) => ({ ...r, studentId: s.id })));
+}
+
+/**
+ * 這位學生買的課算不算自己的業績。代課（別人的學生）不算 ——
+ * 幫人代課時輸入大概的堂數，那包課是原本教練賣的（2026-10-27 doubletmac 回報）。
+ * 只管業績、銷售統計、「買最多堂」榜；上課堂數、鐘點、收費紀錄照舊。
+ * 與 iOS 的 `Student.countsAsSales` 一字不差。
+ */
+function isSalesCounted(student) {
+  return !(student && student.substitute);
 }
 
 function salesSummary(from, to) {
@@ -3004,6 +3017,8 @@ const RANK_METRICS = [
      * 那種情況印 0，但要說出來是「沒有續約紀錄」，不要讓人以為他沒買課。
      */
     rows: (students, from, to, opts = {}) => students.map((s) => {
+      // 代課的學生買的是別人的課，不算銷售（跟 iOS purchasedRow 同一句）
+      if (!isSalesCounted(s)) return { student: s, value: 0, text: "0 堂", note: "代課，不算銷售" };
       const all = s.renewals || [];
       const rs = all.filter((r) => inPeriod(r.date, from, to));
       const recorded = rs.reduce((a, r) => a + (r.sessions || 0), 0);
@@ -4212,6 +4227,7 @@ function viewStudents() {
                   needsRenewal(s) ? '<span class="pill pill-warn">課程結束待續約</span>' : ""}
                 ${s.status === "paused" ? '<span class="pill pill-mute">暫停中</span>' : ""}
                 ${s.mayNotRenew ? '<span class="pill pill-warn">可能不續約</span>' : ""}
+                ${s.substitute ? '<span class="pill pill-mute">代課</span>' : ""}
                 ${// 太久沒上課只用一個 pill，**不寫進下面那行**。
                   // 這一行 2026-08-17 才因為「看起來很亂」精簡過，每一列都掛
                   // 「上次上課 X（N 天前）」等於把它塞回去；真正要看名單的人
@@ -4763,6 +4779,7 @@ function studentDetailSheet(student) {
             ${student.status === "paused" ? '<span class="pill pill-mute">暫停</span>' : ""}
             ${student.status === "awaiting" ? '<span class="pill pill-warn">課程結束待續約</span>' : ""}
             ${student.mayNotRenew ? '<span class="pill pill-warn">可能不續約</span>' : ""}
+            ${student.substitute ? '<span class="pill pill-mute">代課</span>' : ""}
           </div>
           <div class="row-sub">
             ${student.phone ? esc(student.phone) + "　" : ""}${sessionPrice(student) ? `每堂 ${money(sessionPrice(student))}${sessionPrice(student) === student.rate ? "" : "（依合約換算）"}` : ""}
@@ -5850,6 +5867,11 @@ function studentSheet(existing) {
         <label for="f-mayNotRenew">標記為可能不續約</label>
         <input id="f-mayNotRenew" name="mayNotRenew" type="checkbox" ${s.mayNotRenew ? "checked" : ""}>
       </div>
+      <div class="switch">
+        <label for="f-substitute">代課（別人的學生）</label>
+        <input id="f-substitute" name="substitute" type="checkbox" ${s.substitute ? "checked" : ""}>
+      </div>
+      <p class="hint">他買的課不算你的業績與銷售統計；上課堂數、鐘點照算。</p>
       <div class="divider"></div>
       <label class="field-label">代表色</label>
       <div class="swatches" data-color-picker>
@@ -6007,6 +6029,7 @@ function studentSheet(existing) {
       // 所以這格是「更正數字」，真的成交要走「續約」按鈕。
       s.renewalCount = Math.max(0, (+form.elements.renewalCount.value || 0) + countDelta);
       s.mayNotRenew = form.elements.mayNotRenew.checked;
+      s.substitute = form.elements.substitute.checked;
       s.notes = form.elements.notes.value;
       s.color = form.elements.color.value || s.color;
       // 設定裡已經刪掉的標籤不要再寫回去
@@ -6027,6 +6050,16 @@ function studentSheet(existing) {
             : (existing ? "已更新學生資料" : `已新增 ${s.name}`));
     },
     onMount: (root) => {
+      // 新增時勾了代課，「同時建立首次收費紀錄」預設跟著取消 —— 那包課的錢不是他的。
+      // 只在他還沒自己動過那一格時連動；之後想記照樣可以勾回來。
+      const subEl = root.querySelector('[name="substitute"]');
+      const firstPayEl = root.querySelector('[name="firstPayment"]');
+      if (subEl && firstPayEl) {
+        let touched = false;
+        firstPayEl.addEventListener("change", () => { touched = true; });
+        subEl.addEventListener("change", () => { if (!touched) firstPayEl.checked = !subEl.checked; });
+      }
+
       // 選了單堂制就把整區堂數欄位收起來 —— 那些格子對他永遠是 0，
       // 留在畫面上只會讓人以為非填不可（Krystal 2026-09-17 的正是這件事）。
       // 只藏不移除：欄位還在 DOM 裡，onConfirm 讀得到，改回包堂制也不用重畫。
@@ -9801,6 +9834,8 @@ function buildBackup() {
       packageExpiryDate: s.expiry ? new Date(s.expiry + "T00:00:00").toISOString() : null,
       customFieldsJSON: JSON.stringify(s.custom || {}),
       renewalCount: s.renewalCount || 0, mayNotRenew: !!s.mayNotRenew,
+      // 代課。鍵名與 iOS 的 `isSubstitute` 一致；舊備份沒有這個鍵＝不是代課
+      isSubstitute: !!s.substitute,
       acquisitionRaw: s.acquisition, statusRaw: s.status,
       // 這位算公司的還是自己接的。空字串＝跟全域走。
       // 鍵名與 iOS 的 `employmentOverrideRaw` 一致，兩邊搬得過去。
@@ -10041,7 +10076,7 @@ const carryOf = (obj, known) => {
 const CARRY_STUDENT_KNOWN = new Set([
   "name", "phone", "email", "rate", "totalPurchasedSessions", "remainingSessions",
   "notes", "color", "packageExpiryDate", "customFieldsJSON", "renewalCount",
-  "mayNotRenew", "acquisitionRaw", "statusRaw", "archivedAt", "createdAt",
+  "mayNotRenew", "isSubstitute", "acquisitionRaw", "statusRaw", "archivedAt", "createdAt",
   "updatedAt", "tagsCSV", "payments", "renewals", "billingModeRaw",
   // 2026-09-04 起網頁自己顯示 InBody 與訓練菜單，這兩個不再是「不認得的鍵」
   "inbody", "exercises",
@@ -10133,6 +10168,7 @@ function parseBackup(raw) {
     custom: normalizeCustom(parseJSON(d.customFieldsJSON, {}) || {}),
     renewalCount: d.renewalCount || 0,
     mayNotRenew: !!d.mayNotRenew,
+    substitute: !!d.isSubstitute,
     acquisition: ACQUISITION[d.acquisitionRaw] ? d.acquisitionRaw : "selfDeveloped",
     // 認不得的值一律當作「跟全域走」—— 舊備份沒有這個鍵，行為跟以前一樣
     employment: (d.employmentOverrideRaw === "company" || d.employmentOverrideRaw === "independent")
