@@ -991,16 +991,13 @@ function showFatal(message, file, line) {
  * 換新公告時「一定要改 id」，否則之前按過「知道了」的人不會再看到。
  */
 const ANNOUNCEMENT = {
-  id: "2026-12-02",
-  title: "Android 版開發中，想搶先測試請登記",
+  id: "2026-12-10",
+  title: "幫教練小幫手填個 2 分鐘問卷",
   // 一段連續的文字（`.notice-text` 沒有 pre-wrap，換行會被吃掉）。
-  body: "教練小幫手 iPhone App 已經在 App Store 上架，Android 版正在開發。" +
-        "想當第一批測試的教練，請填內測登記，上線時會優先通知你。" +
-        "網頁版目前照常可以使用，你的資料也不會消失；" +
-        "之後想換成 App，先到設定「匯出檔案」做備份，再到 App 的「設定 → 匯入資料」選那份檔案就能搬過去。",
+  body: "想知道大家怎麼用、哪裡還不好用，下一版照大家的回答改。13 題，大部分用點的。",
   // 有填 url 就會多一顆按鈕（首頁公告與設定頁都有）
-  url: "https://docs.google.com/forms/d/e/1FAIpQLSdPuVi5Nx2VF0gdhe2Zgcl3e1ZC2aT4Gl8iuk74Nm_Xf9oCjA/viewform",
-  urlLabel: "填 Android 內測登記",
+  url: "https://docs.google.com/forms/d/e/1FAIpQLScYHI0G7gHrc86epzCgcxUbxNFOQDOCDa8FqGVNTUlwGh0BzQ/viewform",
+  urlLabel: "填問卷",
 };
 
 const NOTICE_KEY = "coach-mate-web-notice-dismissed";
@@ -1009,7 +1006,7 @@ const NOTICE_KEY = "coach-mate-web-notice-dismissed";
  * 版本標記。顯示在設定頁最下面，教練唸得出來就知道他手上是哪一版，
  * 不用再猜是不是拿到舊的快取。每次改版就把這個字串往上加。
  */
-const BUILD = "2026-12-02 · v120";
+const BUILD = "2026-12-10 · v121";
 
 /** 開發者署名，顯示在設定頁的「關於」 */
 const DEVELOPER = "杯子蛋糕好好吃";
