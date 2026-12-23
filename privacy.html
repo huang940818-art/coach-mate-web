@@ -118,10 +118,13 @@
 <p>以下是 iOS App 的權限。Android App 不要求相機或相片權限（替 InBody 拍照借用系統的相機 App，拍照自動填入用 Google Play 服務的文件掃描器，選照片用系統的相片挑選器；InBody 照片只存在本機，拍照自動填入的照片辨識完就丟掉）；會要求通知權限（用途同下面「通知」那段），另外只有 Google Play 付款需要的權限。</p>
 
 <h3>相機</h3>
-<p>只有在你主動使用「拍照自動填入」或替 InBody 紀錄拍照時才會啟用。文字辨識（OCR）完全在你的裝置上進行，使用 Apple 內建的 Vision 框架；掃描合約用的是系統內建的文件掃描。在支援 Apple Intelligence 的 iPhone 上，App 會用 Apple 裝在手機裡的語言模型，把認出來的文字分到姓名、電話、堂數等欄位，同樣只在手機上處理、不連網。照片、辨識結果都不會離開裝置。</p>
+<p>只有在你主動使用「拍照自動填入」、拍課表匯入，或替 InBody 紀錄拍照時才會啟用。文字辨識（OCR）完全在你的裝置上進行，使用 Apple 內建的 Vision 框架；掃描合約用的是系統內建的文件掃描。在支援 Apple Intelligence 的 iPhone 上，App 會用 Apple 裝在手機裡的語言模型，把認出來的文字分到姓名、電話、堂數等欄位，同樣只在手機上處理、不連網。照片、辨識結果都不會離開裝置。</p>
 
 <h3>相片</h3>
-<p>只有在你主動選取照片時才會讀取。選中的照片會存進 App 的本機資料庫，不會上傳到任何地方。</p>
+<p>只有在你主動選取照片時才會讀取。選中的照片會存進 App 的本機資料庫，不會上傳到任何地方。匯入課表用的截圖和照片辨識完就丟掉，不會存下來。</p>
+
+<h3>行事曆</h3>
+<p>只有在你主動使用「匯入課表」並選擇從手機行事曆匯入時才會讀取。App 只讀取你選的那段期間的行程標題、時間和地點，用來比對學生、放進課表；不會新增、修改或刪除你行事曆裡的任何東西，讀到的內容也不會離開裝置。（iOS 沒有「只能讀取」的選項，所以系統會顯示要求完整取用。）</p>
 
 <h3>通知</h3>
 <p>用於課前提醒與月底回顧提醒（iOS 與 Android 相同）。這些是<strong>本機通知</strong>，由你的裝置自己產生與排程，沒有遠端推播，開發者無從得知你有哪些課。Android 手機重新開機後，App 會在本機重新排好提醒。</p>
@@ -210,7 +213,7 @@
 
   <h2>3. Permissions</h2>
   <p>The following applies to the iOS app. The Android app requests no camera or photo permission (InBody photos are taken with the system camera app, “Scan to fill” uses the Google Play services document scanner, and photos are picked with the system photo picker; InBody photos are stored only on the device, and scan photos are discarded after recognition); it asks for notification permission for the same local reminders described below, plus the permission Google Play Billing needs.</p>
-  <p><strong>Camera</strong> — used only when you choose to scan text or photograph an InBody record. Text recognition runs entirely on-device using Apple's Vision framework; on iPhones that support Apple Intelligence, Apple's on-device language model sorts the text into fields without going online. <strong>Photos</strong> — read only when you pick an image; it is stored in the local database and never uploaded. <strong>Notifications</strong> — local notifications only, scheduled by your own device for class and monthly reminders. There is no remote push. All permissions are optional.</p>
+  <p><strong>Camera</strong> — used only when you choose to scan text, photograph a timetable to import, or photograph an InBody record. Text recognition runs entirely on-device using Apple's Vision framework; on iPhones that support Apple Intelligence, Apple's on-device language model sorts the text into fields without going online. <strong>Photos</strong> — read only when you pick an image; it is stored in the local database and never uploaded. Timetable images are discarded after recognition. <strong>Calendar</strong> — read only when you choose to import classes from your iPhone calendar. The app reads event titles, times and locations for the period you pick, never adds, changes or deletes events, and nothing it reads leaves the device. <strong>Notifications</strong> — local notifications only, scheduled by your own device for class and monthly reminders. There is no remote push. All permissions are optional.</p>
 
   <h2>4. When data leaves your device</h2>
   <p>Only when you deliberately make it happen: (a) exporting a backup file to a location you choose, (b) using "Report a problem", which opens a pre-filled email draft that <em>you</em> must send. That email contains your description, the app version, device model, OS version, record <em>counts</em>, and any contact details you choose to add — never student names, phone numbers, notes, photos, lesson or payment details; or (c) submitting the optional survey in the iOS app, a Google Form. We receive the options you pick, the text you write and, if you provide it, your email address, used only to decide what to improve and to follow up on your answers. The app passes no student, lesson, payment or other data to the survey. To have a response deleted, email us with roughly when you submitted it and what it said.</p>
