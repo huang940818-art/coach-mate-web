@@ -68,7 +68,7 @@
 
 <header>
   <h1>隱私權政策</h1>
-  <p class="sub">教練小幫手（Coach Mate）· 最後更新：2026 年 12 月 22 日</p>
+  <p class="sub">教練小幫手（Coach Mate）· 最後更新：2026 年 12 月 23 日</p>
 </header>
 
 <div class="lede">
@@ -84,14 +84,14 @@
 <ul>
   <li>沒有註冊、沒有登入、沒有帳號</li>
   <li>沒有任何伺服器接收你的資料</li>
-  <li>iOS 與 Android App 沒有分析工具、沒有廣告；Android App 用到的第三方程式庫只有 Google Play 付款與 Google ML Kit 文字辨識（見第五節）</li>
+  <li>iOS 與 Android App 沒有分析工具、沒有廣告；Android App 用到的第三方程式庫只有 Google Play 付款與 Google ML Kit（文字辨識、文件掃描、手機內建 AI，見第五節）</li>
   <li>網頁版只有一個匿名訪客統計（GoatCounter），不使用 cookie，見第五節</li>
   <li>沒有跨 App 或跨網站追蹤</li>
 </ul>
 
 <p>iOS App 只有兩種情況會連上網路：透過 Apple 的 StoreKit 向 App Store 確認你的訂閱狀態，以及你自己點開使用問卷時載入 Google 表單的網頁。確認訂閱的過程由 Apple 處理，我們收不到你的付款資訊或 Apple 帳號，你在 App 裡輸入的學生、課表、收費等資料也完全不會被傳出去。</p>
 
-<p>Android App 同理：透過 Google Play 付款程式庫向 Google Play 確認訂閱狀態與處理購買。付款由 Google 處理，我們收不到你的付款資訊或 Google 帳號；App 裡的學生、課表、收費等資料不會被傳出去。另外，「拍照自動填入」用的 Google ML Kit 文字辨識會傳一些診斷資料給 Google（見第五節），不含照片和照片上的文字。</p>
+<p>Android App 同理：透過 Google Play 付款程式庫向 Google Play 確認訂閱狀態與處理購買。付款由 Google 處理，我們收不到你的付款資訊或 Google 帳號；App 裡的學生、課表、收費等資料不會被傳出去。另外，「拍照自動填入」用的 Google ML Kit 會傳一些診斷資料給 Google（見第五節），不含照片和照片上的文字。</p>
 
 <h2>二、你的資料存在哪裡</h2>
 
@@ -115,10 +115,10 @@
 
 <h2>三、權限的用途</h2>
 
-<p>以下是 iOS App 的權限。Android App 不要求相機或相片權限（替 InBody 拍照、拍照自動填入時借用系統的相機 App，選照片用系統的相片挑選器；InBody 照片只存在本機，拍照自動填入的照片辨識完就丟掉）；會要求通知權限（用途同下面「通知」那段），另外只有 Google Play 付款需要的權限。</p>
+<p>以下是 iOS App 的權限。Android App 不要求相機或相片權限（替 InBody 拍照借用系統的相機 App，拍照自動填入用 Google Play 服務的文件掃描器，選照片用系統的相片挑選器；InBody 照片只存在本機，拍照自動填入的照片辨識完就丟掉）；會要求通知權限（用途同下面「通知」那段），另外只有 Google Play 付款需要的權限。</p>
 
 <h3>相機</h3>
-<p>只有在你主動使用「拍照自動填入」或替 InBody 紀錄拍照時才會啟用。文字辨識（OCR）完全在你的裝置上進行，使用 Apple 內建的 Vision 框架，照片與辨識結果都不會離開裝置。</p>
+<p>只有在你主動使用「拍照自動填入」或替 InBody 紀錄拍照時才會啟用。文字辨識（OCR）完全在你的裝置上進行，使用 Apple 內建的 Vision 框架；掃描合約用的是系統內建的文件掃描。在支援 Apple Intelligence 的 iPhone 上，App 會用 Apple 裝在手機裡的語言模型，把認出來的文字分到姓名、電話、堂數等欄位，同樣只在手機上處理、不連網。照片、辨識結果都不會離開裝置。</p>
 
 <h3>相片</h3>
 <p>只有在你主動選取照片時才會讀取。選中的照片會存進 App 的本機資料庫，不會上傳到任何地方。</p>
@@ -163,7 +163,7 @@
 
 <p>Android App 使用 Google 的 <a href="https://developer.android.com/google/play/billing">Google Play 付款程式庫</a>處理訂閱，訂閱與付款資料由 Google 依 <a href="https://policies.google.com/privacy">Google 隱私權政策</a>處理。</p>
 
-<p>Android App 的「拍照自動填入」使用 Google 的 <a href="https://developers.google.com/ml-kit/vision/text-recognition/v2">ML Kit 文字辨識</a>。辨識模型裝在 App 裡、在你的手機上辨識，照片和認出來的文字不會傳出去。但 ML Kit 會把下列診斷資料以 HTTPS 傳給 Google，用於診斷與使用情況分析：裝置製造商、型號、系統版本、App 套件名稱與版本、每次安裝的識別碼（不是用來辨識使用者或裝置）、辨識速度、圖片格式與解析度、錯誤代碼。Google 表示不會把這些資料轉給第三方。詳見 <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit 資料揭露說明</a>。不使用拍照自動填入就不會傳這些資料。iOS App 的拍照辨識用的是 Apple 內建的 Vision，完全在手機上處理，不傳任何資料。</p>
+<p>Android App 的「拍照自動填入」使用 Google 的 <a href="https://developers.google.com/ml-kit/vision/text-recognition/v2">ML Kit 文字辨識</a>、<a href="https://developers.google.com/ml-kit/vision/doc-scanner">ML Kit 文件掃描</a>，以及在有內建 Gemini Nano 的手機上用 <a href="https://developers.google.com/ml-kit/genai">ML Kit 手機內建 AI</a> 把文字分到各欄位。三者都在你的手機上處理，照片、認出來的文字和分好的欄位不會傳出去；App 不會替你下載 AI 模型，手機沒有就只用一般規則。但 ML Kit 會把下列診斷資料以 HTTPS 傳給 Google，用於診斷與使用情況分析：裝置製造商、型號、系統版本、App 套件名稱與版本、每次安裝的識別碼（不是用來辨識使用者或裝置）、辨識速度、圖片格式與解析度、錯誤代碼。Google 表示不會把這些資料轉給第三方。詳見 <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit 資料揭露說明</a>。不使用拍照自動填入就不會傳這些資料。iOS App 的拍照辨識用的是 Apple 內建的 Vision，完全在手機上處理，不傳任何資料。</p>
 
 <p>網頁版使用 <a href="https://www.goatcounter.com/">GoatCounter</a> 做匿名訪客統計，只用來知道有多少人來看。它不使用 cookie、不儲存你的 IP 位址、不做跨網站追蹤；記錄的只有被開啟的頁面網址、從哪個網址連過來、瀏覽器類型、螢幕大小與大略的國家。你在網頁版輸入的學生、課表、收費等資料存在瀏覽器裡，<strong>不會</strong>傳給 GoatCounter。詳見 <a href="https://www.goatcounter.com/help/privacy">GoatCounter 隱私說明</a>。</p>
 
@@ -196,27 +196,27 @@
      ─────────────────────────────────────────────── -->
 <section class="en">
   <h1 style="font-size:22px">Privacy Policy</h1>
-  <p class="sub">Coach Mate (教練小幫手) · Last updated: 22 December 2026</p>
+  <p class="sub">Coach Mate (教練小幫手) · Last updated: 23 December 2026</p>
 
   <div class="lede" style="margin-top:20px">
     <p><strong>In short: this app collects nothing automatically.</strong> We only receive answers you choose to submit in our optional survey (see section 4). There are no servers, no accounts, and no analytics. Everything you enter stays on your own device.</p>
   </div>
 
   <h2>1. Data we collect</h2>
-  <p><strong>None, except answers you choose to submit in our optional survey.</strong> There is no sign-up, no account, no server that receives your data, no analytics, no advertising, and no tracking of any kind. The iOS app uses the network only to check subscriptions through Apple's StoreKit and, if you open the survey, to load a Google Forms page. The Android app checks subscriptions through the Google Play Billing Library, and its “Scan to fill” feature uses Google ML Kit text recognition, which sends Google diagnostic data about the device and app (never the photo or the recognized text; see section 5). Payments are handled by Apple or Google; we never receive your payment details or account, and the student, lesson and payment records you enter in the app are not sent anywhere.</p>
+  <p><strong>None, except answers you choose to submit in our optional survey.</strong> There is no sign-up, no account, no server that receives your data, no analytics, no advertising, and no tracking of any kind. The iOS app uses the network only to check subscriptions through Apple's StoreKit and, if you open the survey, to load a Google Forms page. The Android app checks subscriptions through the Google Play Billing Library, and its “Scan to fill” feature uses Google ML Kit, which sends Google diagnostic data about the device and app (never the photo or the recognized text; see section 5). Payments are handled by Apple or Google; we never receive your payment details or account, and the student, lesson and payment records you enter in the app are not sent anywhere.</p>
 
   <h2>2. Where your data lives</h2>
   <p>iOS app: in the app's own local database on your iPhone, shared only with its home-screen widget. Android app: in the app's private storage on your phone, which other apps cannot read. Web version: in your browser's localStorage. Nothing is synced or backed up to any cloud service, which also means data is lost if the device is lost — please use the built-in export feature to keep your own backups.</p>
 
   <h2>3. Permissions</h2>
-  <p>The following applies to the iOS app. The Android app requests no camera or photo permission (InBody photos and “Scan to fill” photos are taken with the system camera app or picked with the system photo picker; InBody photos are stored only on the device, and scan photos are discarded after recognition); it asks for notification permission for the same local reminders described below, plus the permission Google Play Billing needs.</p>
-  <p><strong>Camera</strong> — used only when you choose to scan text or photograph an InBody record. Text recognition runs entirely on-device using Apple's Vision framework. <strong>Photos</strong> — read only when you pick an image; it is stored in the local database and never uploaded. <strong>Notifications</strong> — local notifications only, scheduled by your own device for class and monthly reminders. There is no remote push. All permissions are optional.</p>
+  <p>The following applies to the iOS app. The Android app requests no camera or photo permission (InBody photos are taken with the system camera app, “Scan to fill” uses the Google Play services document scanner, and photos are picked with the system photo picker; InBody photos are stored only on the device, and scan photos are discarded after recognition); it asks for notification permission for the same local reminders described below, plus the permission Google Play Billing needs.</p>
+  <p><strong>Camera</strong> — used only when you choose to scan text or photograph an InBody record. Text recognition runs entirely on-device using Apple's Vision framework; on iPhones that support Apple Intelligence, Apple's on-device language model sorts the text into fields without going online. <strong>Photos</strong> — read only when you pick an image; it is stored in the local database and never uploaded. <strong>Notifications</strong> — local notifications only, scheduled by your own device for class and monthly reminders. There is no remote push. All permissions are optional.</p>
 
   <h2>4. When data leaves your device</h2>
   <p>Only when you deliberately make it happen: (a) exporting a backup file to a location you choose, (b) using "Report a problem", which opens a pre-filled email draft that <em>you</em> must send. That email contains your description, the app version, device model, OS version, record <em>counts</em>, and any contact details you choose to add — never student names, phone numbers, notes, photos, lesson or payment details; or (c) submitting the optional survey in the iOS app, a Google Form. We receive the options you pick, the text you write and, if you provide it, your email address, used only to decide what to improve and to follow up on your answers. The app passes no student, lesson, payment or other data to the survey. To have a response deleted, email us with roughly when you submitted it and what it said.</p>
 
   <h2>5. Third parties</h2>
-  <p>The iOS app uses no third-party libraries. The optional survey is hosted on Google Forms and loads only when you open it; Google processes connection data and your answers under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The Android app uses Google's Play Billing Library for subscriptions; subscription and payment data are handled by Google under the Google Privacy Policy. Its “Scan to fill” feature uses <a href="https://developers.google.com/ml-kit/vision/text-recognition/v2">Google ML Kit text recognition</a>. The model is bundled in the app and recognition happens on your phone; the photo and the recognized text are not sent anywhere. ML Kit does send Google the following diagnostic data over HTTPS, used for diagnostics and usage analytics: device manufacturer, model and OS version, app package name and version, a per-installation identifier (not intended to identify a user or device), recognition latency, image format and resolution, and error codes. Google states it does not transfer this data to third parties; see the <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>. If you don't use Scan to fill, none of this is sent. The iOS app's text scanning uses Apple's built-in Vision framework entirely on-device and sends nothing. The web version is hosted on GitHub Pages; as with any website, GitHub processes connection information such as IP addresses under its own policy. We have no access to those logs.</p>
+  <p>The iOS app uses no third-party libraries. The optional survey is hosted on Google Forms and loads only when you open it; Google processes connection data and your answers under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The Android app uses Google's Play Billing Library for subscriptions; subscription and payment data are handled by Google under the Google Privacy Policy. Its “Scan to fill” feature uses <a href="https://developers.google.com/ml-kit/vision/text-recognition/v2">Google ML Kit text recognition</a>, the <a href="https://developers.google.com/ml-kit/vision/doc-scanner">ML Kit document scanner</a>, and, on phones that have Gemini Nano built in, <a href="https://developers.google.com/ml-kit/genai">ML Kit on-device GenAI</a> to sort the text into fields. All three run on your phone; the photo, the recognized text and the extracted fields are not sent anywhere. The app never downloads an AI model for you; without one it uses plain rules. ML Kit does send Google the following diagnostic data over HTTPS, used for diagnostics and usage analytics: device manufacturer, model and OS version, app package name and version, a per-installation identifier (not intended to identify a user or device), recognition latency, image format and resolution, and error codes. Google states it does not transfer this data to third parties; see the <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>. If you don't use Scan to fill, none of this is sent. The iOS app's text scanning uses Apple's built-in Vision framework and document scanner, and on iPhones that support Apple Intelligence, Apple's on-device language model sorts the recognized text into fields; all of it happens on the phone and sends nothing. The web version is hosted on GitHub Pages; as with any website, GitHub processes connection information such as IP addresses under its own policy. We have no access to those logs.</p>
 
   <h2>6. Children</h2>
   <p>This is a business tool for fitness and sports coaches. It is not directed at children, and we do not knowingly collect data from them.</p>
